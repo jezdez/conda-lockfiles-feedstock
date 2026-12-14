@@ -1,6 +1,6 @@
 {% set name = "conda-lockfiles" %}
 {% set version = "0.2.2" %}
-{% set sha256 = "a6be0e464729d727cb62c0347cecafe4f021d960c9fef16c3f56a6b7bb21e578" %}
+{% set sha256 = "c39ae4366e0800a258c057490a2d7ca19f1ef0abc187f3bc720289ab23b27748" %}
 
 package:
   name: {{ name }}
@@ -11,7 +11,7 @@ source:
   sha256: {{ sha256 }}
 
 build:
-  number: 0
+  number: 1
   noarch: python
   script: {{ PYTHON }} -m pip install . -vv
 
@@ -23,13 +23,16 @@ requirements:
     - hatch-vcs >=0.2.0
   run:
     - python >={{ python_min }}
-    - conda >=26.3.0
     - pydantic >=2.12.5,<3
     - ruamel.yaml
+  run_constrained:
+    # conda depends on this package, so a run dependency would be a cycle
+    - conda >=26.3.0
 
 test:
   requires:
     - python {{ python_min }}
+    - conda
   imports:
     - conda_lockfiles
     - conda_lockfiles.conda_lock.v1
